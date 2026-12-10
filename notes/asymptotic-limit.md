@@ -6,7 +6,7 @@ Let a private word prescribe visits on the path of consecutive failures. The two
 
 ### Transferring a private word between sizes
 
-Fix a positive integer $K$, a base size $m$, and $H=Km$. For each length-$H$ private word, call a label frequent if it occurs more than $m^{2/3}$ times in that word. All its occurrences have the same classification. For a fixed pair of words and prefix of $j$ visits, write $b_i(j)$ for the number of distinct rare labels tested against the first word's frequent label $i$, and $c_i(j)$ for the analogous count in reverse. Let $z(j)$ count the distinct ordered pairs of rare labels tested. Set
+Fix a positive integer $K$, a base size $m$, and $H=Km$. For each length-$`H`$ private word, call a label frequent if it occurs more than $m^{2/3}$ times in that word. All its occurrences have the same classification. For a fixed pair of words and prefix of $j$ visits, write $b_i(j)$ for the number of distinct rare labels tested against the first word's frequent label $i$, and $c_i(j)$ for the analogous count in reverse. Let $z(j)$ count the distinct ordered pairs of rare labels tested. Set
 
 $$
 D_m(j)=\prod_i(1-b_i(j)/m)\prod_i(1-c_i(j)/m)\exp[-z(j)/m].
@@ -56,8 +56,8 @@ More generally, interpolate each normalized survival profile linearly between in
 
 A template specifies $m$, horizon $H$, a common law on finite words, and, for each word, a designation of its used labels as anchors or scanned groups. The template may specify the designations directly. Perform the same dilation. Define a continuous normalized survival function for each pair of words by using $D_m$ at block boundaries and, $u\in[0,1]$ of the way through a block, replacing any newly tested mixed group count or newly tested rare-pair count by its preceding count plus $u$. A repeated test or two anchors leave all counts unchanged. The same exact count argument, now at partial blocks, and bounded convergence give the limiting survival averaged over the word pair, denoted $S_{\mathcal T}(t)$. With uniform visits after the final block, its limiting expected-time coefficient is
 
-$$
+```math
 J(\mathcal T)=\int_0^{H/m}S_{\mathcal T}(t)\,dt+S_{\mathcal T}(H/m).
-$$
+```
 
 Every such template gives $c\le J(\mathcal T)$. Conversely, the expected-time proof constructs templates with $J(\mathcal T)$ arbitrarily close to $c$; hence $c=\inf_{\mathcal T}J(\mathcal T)$. The law may even be restricted to rational weights, since, for a fixed finite template, its cost depends continuously and quadratically on the word probabilities. One may also allow different private types carrying the same word and different designations. All particular template costs are integrals of piecewise elementary expressions. The companion estimate bounds the finite-size deviation $(c-M_n/n)_+$ explicitly. [One-sided finite-size estimate](finite-size-rate.md)

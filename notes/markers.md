@@ -9,13 +9,13 @@ With optional use, or with purely informative marks that can be ignored, access 
 ## Does a positive initial wait probability become necessary?
 
 Here is a benchmark for Pick's proposed waiting threshold. For $n\ge3$, after leaving home at the first additional visit choose uniformly each day among sites other than your home and any observed opposing home. Ignore other deductions. Let $U_i$ be the expected remaining duration when $i$ players have identified the opposing home and both follow the rule. Conditional on the physical homes and the identities of the informed players, fresh independent choices give
-$$
+```math
 U_2=n-2,\quad U_1=(n-1+U_2)/2,\quad
 U_0=\frac{(n-1)^2+2(n-2)U_1+U_2}{(n-1)^2-(n-2)(n-3)}=n-1 .
-$$
+```
 For example, from state zero there are $(n-1)^2$ equiprobable pairs. They include $n-2$ meetings, one mutual discovery, $2(n-2)$ single discoveries, and $(n-2)(n-3)$ pairs that leave the state unchanged. From state one the meeting and discovery probabilities both equal $1/(n-1)$.
 
-Now allow each player to wait at home on the first additional visit with probability $p$, then use the same continuation. A double wait costs $1+U_0$. In a mixed pair the mover meets the waiter with probability $1/(n-1)$; after any miss neither has observed the other mark. Its cost is $1+(n-2)U_0/(n-1)=U_0$. A double move costs $U_0$ by the recurrence. The mean is consequently **$n-1+p^2$**. No size has a positive optimal initial waiting probability within this family. The large-$n$ comparison in the thesis concerns particular strategies; the unrestricted optimal policy may change its continuation when it changes $p$. [Pick's waiting question, Chapter 8](https://jscholarship.library.jhu.edu/server/api/core/bitstreams/7fe3fe14-33c1-4f06-9604-4a4f88f76106/content#page=60)
+Now allow each player to wait at home on the first additional visit with probability $p$, then use the same continuation. A double wait costs $1+U_0$. In a mixed pair the mover meets the waiter with probability $1/(n-1)$; after any miss neither has observed the other mark. Its cost is $1+(n-2)U_0/(n-1)=U_0$. A double move costs $U_0$ by the recurrence. The mean is consequently **$n-1+p^2$**. No size has a positive optimal initial waiting probability within this family. The large-$`n`$ comparison in the thesis concerns particular strategies; the unrestricted optimal policy may change its continuation when it changes $p$. [Pick's waiting question, Chapter 8](https://jscholarship.library.jhu.edu/server/api/core/bitstreams/7fe3fe14-33c1-4f06-9604-4a4f88f76106/content#page=60)
 
 ## How many tokens, and when should they be placed?
 

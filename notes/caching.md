@@ -14,9 +14,9 @@ Let the players draw daily visits independently from the same private popularity
 
 In this class the ordinary full majorization order holds. If $p$ majorizes $q$ (all sorted prefix sums of $p$ are at least those of $q$), $p$ has at least as high a failure probability at every deadline and at least as large a mean. For a convex $f$, the function
 
-$$
+```math
 F_f(x,y)=\frac1{n!}\sum_\pi f\!\left(\sum_i x_i y_{\pi(i)}\right)
-$$
+```
 
 is symmetric and convex in each vector separately. Since $q$ is a convex combination of permutations of $p$, applying convexity once to each argument gives $F_f(p,p)\ge F_f(q,q)$. Use $f(z)=(1-z)^t$ at each deadline, then sum the inequalities for the mean. Every nonuniform $p$ is strictly worse than uniform at each $t\ge2$ by strict Jensen convexity, since $Z_\pi$ varies with $\pi$ and has mean $1/n$. At $p=(1/2,1/6,1/6,1/6)$, four cafés have collision probability $1/3$ if the two heavy labels coincide and $2/9$ otherwise. The resulting mean is $33/8$, compared with $4$ for iid uniform visits. [Exact examples](../certificates/verify_caching.py) · [Exact day-two gap and a lower bound on excess mean](cache-rendezvous.md#quantitative-gap-for-independent-references)
 
@@ -44,12 +44,12 @@ Restrict the joint transition kernel to $S$, killing transitions into $A$. Write
 
 For $b>0$, normalize each positive-degree row by $d(x)$ to get a Markov kernel $P$. Detailed balance makes $\widehat\nu(x)=\nu(x)d(x)/b$ stationary for $P$ on its support. For $k\ge1$, expand the path probability to obtain
 
-$$
+```math
 \langle1,Q^k1\rangle_\nu
 =b\,\mathbb E_{\widehat\nu,P}\!\left[\prod_{j=1}^{k-1}d(X_j)\right]
 \ge b\exp\{(k-1)\mathbb E_{\widehat\nu}\log d\}
 \ge b^k .
-$$
+```
 
 The first inequality is Jensen's inequality for the exponential. The second uses $\mathbb E_{\widehat\nu}\log d=\mathbb E_\nu[d\log d]/b\ge\log b$, with $0\log 0=0$. Cases $k=0$ or $b=0$ follow directly. Multiplying by $\Pr(S_1)=1-a$ and setting $k=t-1$ proves the tail estimate. For the uniform-switch rule every distinct pair of occupied cafés has the same one-step chance to stay distinct, so $d$ is constant on $S$ and the inequality is an equality. Summing the tails proves the mean formula. ∎
 
@@ -59,8 +59,8 @@ The first inequality is Jensen's inequality for the exponential. The second uses
 
 ## Which pairs of private labels have already been tried?
 
-For two fixed visit prefixes $u,v$, keep the board $B$ of distinct label pairs $(u_j,v_j)$ tested to date. If $H$ is the $0$–$1$ matrix with zeros on $B$ and ones elsewhere, the number of relative permutations that miss every test is exactly $\operatorname{per}(H)$. This follows by expanding the permanent: the product for a permutation is one exactly when it avoids every forbidden cell. Dividing by $n!$ gives the unconditional survival probability. Conditional on distinct homes, include the home–home cell among the forbidden pairs and divide by $n!-(n-1)!$.
+For two fixed visit prefixes $u,v$, keep the board $B$ of distinct label pairs $(u_j,v_j)$ tested to date. If $H$ is the $0$–$`1`$ matrix with zeros on $B$ and ones elsewhere, the number of relative permutations that miss every test is exactly $`\mathop{\mathrm{per}}\nolimits(H)`$. This follows by expanding the permanent: the product for a permutation is one exactly when it avoids every forbidden cell. Dividing by $n!$ gives the unconditional survival probability. Conditional on distinct homes, include the home–home cell among the forbidden pairs and divide by $n!-(n-1)!$.
 
 At four cafés two distinct tested cells in a common row give success probability $2/4=1/2$. For disjoint rows and columns both tests can succeed under $2!$ of the $4!$ relative matchings, so their union has probability $1/2-2!/4!=5/12$. Both cases have two fresh pairs. A cache that records only the number of fresh pairs loses the row and column information needed for rendezvous. Du uses the complete set of surviving permutations for the coordinated continuation in the four-café lower bound. Our extension gives stronger certificates at five and six cafés. [Du, §9.1](https://arxiv.org/html/2612.11388v1#S9.SS1) · [Cache of failed probes](cache-probe-bound.md)
 
-A cache can also be part of the game itself. If each player occupies all $k$ entries and a meeting occurs on their first intersection, one day tests an entire $k$-by-$k$ rectangle of pairs. The resulting bounds cover both unrestricted replacement and a budget of $r$ changes per day. [Cache-intersection game](cache-rendezvous.md) · [Replacement budgets and FIFO scans](cache-replacement.md) The stationary reversible result also extends to all $k$ cached entries, with the optimal deadline tail determined by the distribution of daily replacements. [Reversible caches of capacity $k$](reversible-cache.md)
+A cache can also be part of the game itself. If each player occupies all $`k`$ entries and a meeting occurs on their first intersection, one day tests an entire $`k`$-by-$`k`$ rectangle of pairs. The resulting bounds cover both unrestricted replacement and a budget of $`r`$ changes per day. [Cache-intersection game](cache-rendezvous.md) · [Replacement budgets and FIFO scans](cache-replacement.md) The stationary reversible result also extends to all $`k`$ cached entries, with the optimal deadline tail determined by the distribution of daily replacements. [Reversible caches of capacity <i>k</i>](reversible-cache.md)

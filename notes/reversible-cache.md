@@ -15,15 +15,15 @@ with impossible binomial coefficients equal to zero.
 
 **Theorem.** At prescribed $w$, the minimum probability of remaining disjoint through day $t\ge1$ is $q\beta(w)^{t-1}$. One stationary reversible chain attains it at every deadline. Start with a uniform cache. On every transition draw $j$ from $w$, then choose uniformly from the $d_j$ caches that differ from the present cache in exactly $j$ items. The minimum mean is $1+q/(1-\beta(w))$, interpreted as infinite when $\beta(w)=1$.
 
-**Proof.** Let $A,B$ range over $k$-sets and put $\ell(A,B)=k-|A\cap B|$. For one player the two-day physical cache law, after averaging its fixed private labeling, is $P_{AB}/v$ where $P_{AB}=w_{\ell(A,B)}/d_{\ell(A,B)}$. Uniform relabeling makes every ordered pair with a given $\ell$ equiprobable. This describes two observations even when the observed process has hidden memory. Write $D_{AB}=\mathbf1_{A\cap B=\varnothing}$. Both $D$ and $P$ are symmetric. Their product is invariant under simultaneous permutations of all labels. Every ordered pair $(A,B)$ can be exchanged with $(B,A)$ by such a permutation, so $DP$ is symmetric. Equivalently $DP=PD$. For $\ell(A,B)=\ell$, the entry $(DP)_{AB}$ equals $L_\ell$. To count intermediate sets disjoint from $A$ at distance $j$ from $B$, choose $k-j$ elements from $B\setminus A$ and $j$ outside $A\cup B$.
+**Proof.** Let $A,B$ range over $k$-sets and put $\ell(A,B)=k-|A\cap B|$. For one player the two-day physical cache law, after averaging its fixed private labeling, is $P_{AB}/v$ where $P_{AB}=w_{\ell(A,B)}/d_{\ell(A,B)}$. Uniform relabeling makes every ordered pair with a given $\ell$ equiprobable. This describes two observations even when the observed process has hidden memory. Write $D_{AB}=\mathbf1_{A\cap B=\varnothing}$. Both $D$ and $P$ are symmetric. Their product is invariant under simultaneous permutations of all labels. Every ordered pair $(A,B)$ can be exchanged with $(B,A)$ by such a permutation, so $DP$ is symmetric. Equivalently $DP=PD$. For $\ell(A,B)=\ell$, the entry $`(DP)_{AB}`$ equals $`L_\ell`$. To count intermediate sets disjoint from $A$ at distance $j$ from $B$, choose $k-j$ elements from $B\setminus A$ and $j$ outside $A\cup B$.
 
 Independence of the two players gives the probability of disjointness on both days as
 
-$$
-v^{-2}\operatorname{tr}(DPDP)
+```math
+v^{-2}\mathop{\mathrm{tr}}\nolimits(DPDP)
 =v^{-2}\sum_{A,B}(DP)_{AB}^2
 =q\beta(w).
-$$
+```
 
 Augment the pair of hidden chains with their two frozen labelings. This joint chain is stationary and reversible. Condition its stationary law on disjoint caches and kill every transition that enters an intersecting pair. Under this conditioning the mean one-step survival is $\beta(w)$. The reversible path inequality gives survival through another $t-1$ steps at least $\beta(w)^{t-1}$. For the displayed realizing chain, every disjoint pair has the same conditional probability of remaining disjoint, since relabeling acts transitively on disjoint pairs. The survival bound is therefore exact throughout. Summation gives the mean. [Proof of the reversible path inequality](caching.md#the-optimal-strategy-at-a-prescribed-repeat-probability) · [Blakley and Roy (1965)](https://doi.org/10.1090/S0002-9939-1965-0184950-9)
 

@@ -6,14 +6,14 @@
 
 Use Weber's translation-invariant class on $G=(\mathbb Z/3)^k$. An integer first row $x(u)$ defines the full matrix by $X(i,j)=x(j-i)$. Let $m(u)$ be one plus the length of the initial segment of $u$ containing no digit 2. This is the first row of Weber's $M_k$ by its recursion (3). The cap condition is $0\le x(u)\le m(u)$, and every row sum must be $S=3^k\omega_k$.
 
-For each nonzero pair $\{u,-u\}$ choose the representative whose first nonzero digit is 1 and store $y_u=x(u)+x(-u)$. Write $a=x(0)$. The integer constraints are
-$$
+For each nonzero pair $`\{u,-u\}`$ choose the representative whose first nonzero digit is 1 and store $y_u=x(u)+x(-u)$. Write $a=x(0)$. The integer constraints are
+```math
 0\le a\le k+1,\qquad 0\le y_u\le m(u)+m(-u),\qquad a+\sum_u y_u=S.
-$$
-Given these bounds the individual entries are recovered by $x(u)=\min\{m(u),y_u\}$ and $x(-u)=y_u-x(u)$. For each nonzero frequency $h$ up to sign, require
-$$
+```
+Given these bounds the individual entries are recovered by $`x(u)=\min\{m(u),y_u\}`$ and $x(-u)=y_u-x(u)$. For each nonzero frequency $h$ up to sign, require
+```math
 3\left(a+\sum_{h\cdot u=0\pmod 3}y_u\right)\ \ge\ S.
-$$
+```
 Indeed the eigenvalue of $(X+X^\top)/2$ at frequency $h$ is the real part of $\sum_u x(u)\exp(2\pi i h\cdot u/3)$. The real factor is 1 on the hyperplane and $-1/2$ outside. The displayed inequalities are therefore exactly positive semidefiniteness. The zero frequency has eigenvalue $S$. Together with the row sum this gives $p^\top Xp\ge S/3^k=\omega_k$ for every probability vector $p$, with equality at the uniform distribution.
 
 This integer linear system is necessary and sufficient in the translation-invariant class. A solution is a certificate for Weber's original matrix problem. Infeasibility in this class alone would leave open other integer matrices, since averaging translations can introduce fractions.

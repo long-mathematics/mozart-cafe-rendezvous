@@ -9,9 +9,9 @@ The two initial homes are independent and uniform. A mark stays at each home, an
 **The lower bound.** Let $T$ be the additional meeting time given distinct homes. Pre-sample each player's private random choices for the first two visits, including contingencies for both possible observations. After a first-step wait, the second action on a failure is to wait again or move to a non-home vertex. After a first-step move, there are three choices at time two for each of the two possible mark observations. This gives $2+3^2=11$ deterministic policies up to private renaming. Conditional on such a policy, the first chosen non-home vertex (whenever required) is uniform among the player's two physical alternatives. The private orientations are independent. In particular this reduction allows the second action to depend on the first-step observation and on failure to meet.
 
 Assign a number $v(P)$ to each policy. It is $+1$ for a player who waits twice, $-1$ for a player who moves first and would visit the other home after initially visiting the unmarked café, and zero otherwise. For every pair of policies $P,Q$ we claim
-$$
+```math
 4\,\mathbb E[\min(T,3)\mid P,Q]\ \ge\ 7+v(P)v(Q).
-$$
+```
 
 * If both initially wait, they need at least two visits, which suffices for the claimed bound.
 * Suppose one waits twice and the other moves first. With probability $1/2$ they meet on the first visit. Otherwise the mover has visited the unmarked café. If the mover has score $-1$, they then meet at time two and the scaled cost is $6$. For a mover of score zero they miss at time two as well and the scaled cost is $8$.
