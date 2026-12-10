@@ -14,7 +14,7 @@ $$
 0\le R-L_h\le(R_0-1)(1-1/R_0)^h.
 $$
 
-**Proof.** Take a minimizing horizon-$h$ law and let $b$ be its probability of surviving all $h$ visits. Its expected cost capped at $h$ is $L_h-b$. Its projection onto the first $h-1$ visits is feasible there, so $L_{h-1}\le L_h-b$. Hence $b\le L_h-L_{h-1}$.
+**Proof.** Take a minimizing horizon-$`h`$ law and let $b$ be its probability of surviving all $`h`$ visits. Its expected cost capped at $`h`$ is $L_h-b$. Its projection onto the first $h-1$ visits is feasible there, so $L_{h-1}\le L_h-b$. Hence $b\le L_h-L_{h-1}$.
 
 Use the minimizing law for $h$ visits. After a failure, start the feasible strategy from the current distinct cafés with fresh private labels. Uniform relabeling gives the same conditional mean $R_0$ for every distinct pair of physical cafés, whatever the earlier histories. The resulting conditional mean is $L_h-b+bR_0$. This proves the first inequality.
 

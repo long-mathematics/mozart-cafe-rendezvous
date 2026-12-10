@@ -61,7 +61,7 @@ A mixed waiting and touring pair always meets at a uniform visit. For two tours,
 
 ## Lower certificates for unrestricted river policies
 
-Fix the two players' entire privately sampled no-meeting paths. The relative labeling remains uniform in $G$. Consider an ordered pair of five-visit prefixes. Before a given visit, let $S\subseteq G$ be the labelings still surviving. That visit contributes $|S|$ to the summed duration and removes every labeling under which the two prescribed sites coincide. Starting after the five visits, put $k=|S|$ and $b=\max_{x,y}|\{g\in S:g(y)=x\}|$. Every later visit can eliminate at most $b$ of the original $k$ possibilities. The remaining summed duration is therefore at least $k+(k-b)_++(k-2b)_++\cdots$, taken as zero if $S$ is empty. This grants the continuation access to both histories and is valid for every actual continuation.
+Fix the two players' entire privately sampled no-meeting paths. The relative labeling remains uniform in $G$. Consider an ordered pair of five-visit prefixes. Before a given visit, let $S\subseteq G$ be the labelings still surviving. That visit contributes $|S|$ to the summed duration and removes every labeling under which the two prescribed sites coincide. Starting after the five visits, put $k=|S|$ and $`b=\max_{x,y}|\{g\in S:g(y)=x\}|`$. Every later visit can eliminate at most $b$ of the original $k$ possibilities. The remaining summed duration is therefore at least $`k+(k-b)_++(k-2b)_++\cdots`$, taken as zero if $S$ is empty. This grants the continuation access to both histories and is valid for every actual continuation.
 
 Let $C_{ij}$ be this integer lower bound, including the five visits, for prefix orbits $i,j$. If the orbit distribution of one player is $x$, then the full mean is at least $x^\mathsf TCx/|G|$. The two downloadable integer matrices $L$ certify an entrywise inequality
 
@@ -69,7 +69,7 @@ $$
 C/|G|-LL^\mathsf T/10^{10} \ \ge\ \lambda\mathbf1\mathbf1^\mathsf T.
 $$
 
-Indeed the verifier obtains $\lambda$ by taking the minimum entry on the left. Its quadratic form on a probability vector is at least $\lambda$, since $\|L^\mathsf Tx\|^2\ge0$. The resulting bounds are $3210521669/10^9$ for two cafés per bank and $127254607213/30000000000$ for three. Orbit representatives are the lexicographically smallest words under $G$, listed in increasing order. There are 136 and 211 respectively. The Gram factors came from a numerical semidefinite optimization followed by rounding. The bounds follow from integer arithmetic on the saved factors. [Four-café factor](../certificates/river-four-lower-gram.csv) · [Six-café factor](../certificates/river-six-lower-gram.csv) · [Exact checker](../certificates/verify_river.py)
+Indeed the verifier obtains $\lambda$ by taking the minimum entry on the left. Its quadratic form on a probability vector is at least $\lambda$, since $`\|L^\mathsf Tx\|^2\ge0`$. The resulting bounds are $3210521669/10^9$ for two cafés per bank and $127254607213/30000000000$ for three. Orbit representatives are the lexicographically smallest words under $G$, listed in increasing order. There are 136 and 211 respectively. The Gram factors came from a numerical semidefinite optimization followed by rounding. The bounds follow from integer arithmetic on the saved factors. [Four-café factor](../certificates/river-four-lower-gram.csv) · [Six-café factor](../certificates/river-six-lower-gram.csv) · [Exact checker](../certificates/verify_river.py)
 
 ## Comparisons for general equal partitions
 
@@ -85,9 +85,9 @@ To prove this, group the $mk$ banks in arbitrary lots of $k$ and split each orig
 
 In particular $P(m,r)\le M_{mr}$ by ignoring the partition. Projection to bank and to within-bank color gives
 
-$$
+```math
 P(m,r)\ \ge\ \max\left\{M_m+\frac1m-\frac1{mr},\ M_r+\frac1r-\frac1{mr}\right\}.
-$$
+```
 
 There is also an elementary bound depending only on the total $N=mr$. Let $Z$ be the number of coincidences in the first $t$ visits on the independently sampled paths. Then $\mathbb EZ=t/N$, and each pair of distinct dates contributes at least $1/N^2$ to $\mathbb E\binom Z2$ by Cauchy–Schwarz on the one-player two-visit law. For $t\ge1$, the inequality $(z-1)_+\ge(2/t)\binom z2$ holds for every integer $0\le z\le t$. Hence
 
@@ -100,4 +100,4 @@ Summing at $t=0,\ldots,N$, using $\Pr(T>0)=1$, yields $P(m,r)\ge N/2+1-1/(2N)$. 
 
 ## Unequal banks with an identifiable part
 
-Alpern observes that unequal bank sizes can give the players a common way to choose a bank. Suppose a unique bank has size $d$ and all other bank sizes are multiples of $d$. Then the exact expected meeting day is $M_d$. Both players can restrict their visits to the identifiable size-$d$ bank, giving the upper bound. For the lower bound, color every bank as evenly as possible with $d$ colors, putting exactly its size divided by $d$ cafés in each color. Every common permutation of the colors lifts to a within-bank permutation in every bank. The projected color paths are therefore independent draws from an ordinary $d$-café law, and a physical meeting implies a color meeting. The games with bank sizes $2+4$ and $3+6$ have exact values $2$ and $8/3$. A unique singleton gives a meeting on day one. This conclusion uses the availability of bank sizes before that visit. [Alpern's unequal-part observation](https://diamhomes.ewi.tudelft.nl/~rfokkink/rendezvousproblems.pdf#page=5) · [Ordinary two- and three-café values](https://doi.org/10.1287/moor.1110.0528)
+Alpern observes that unequal bank sizes can give the players a common way to choose a bank. Suppose a unique bank has size $`d`$ and all other bank sizes are multiples of $`d`$. Then the exact expected meeting day is $M_d$. Both players can restrict their visits to the identifiable size-$`d`$ bank, giving the upper bound. For the lower bound, color every bank as evenly as possible with $`d`$ colors, putting exactly its size divided by $`d`$ cafés in each color. Every common permutation of the colors lifts to a within-bank permutation in every bank. The projected color paths are therefore independent draws from an ordinary $`d`$-café law, and a physical meeting implies a color meeting. The games with bank sizes $2+4$ and $3+6$ have exact values $2$ and $8/3$. A unique singleton gives a meeting on day one. This conclusion uses the availability of bank sizes before that visit. [Alpern's unequal-part observation](https://diamhomes.ewi.tudelft.nl/~rfokkink/rendezvousproblems.pdf#page=5) · [Ordinary two- and three-café values](https://doi.org/10.1287/moor.1110.0528)

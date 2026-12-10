@@ -2,10 +2,10 @@
 
 Let $c=\lim_{N\to\infty}M_N/N$. The [dilation proof](asymptotic-limit.md) yields the following effective inequality. For every $n\ge16$ and integer $1\le K\le \sqrt n$,
 
-$$
+```math
 c\;\le\;\frac{M_n}{n}+e^{1-K}+26(K+1)K^{2/3}n^{-1/3}.
 \tag{1}
-$$
+```
 
 In particular $(c-M_n/n)_+=O(n^{-1/3}(\log n)^{5/3})$. The estimate controls approach from below. The constants give informative numerical bounds only at large catalogue sizes.
 
@@ -22,7 +22,7 @@ For $z=0$ this is immediate. Otherwise take $\lambda=z/r$ and select a uniform f
 
 If $\pi(b)=a$, an event of probability $1/r$, then $W+1-W^s=1$. Otherwise write $u=\pi(b)$ and $v=\pi^{-1}(a)$. Besides the forced edge, the swap removes the possible hits $(u,b)$ and $(a,v)$, and creates the possible hit $(u,v)$. The two removed hit probabilities are individually at most $d/r$. For fixed $u\ne a,v\ne b$, the event of the two corresponding assignments has probability $1/[r(r-1)]$. Thus the new, unforced hit has probability at most $z/[r(r-1)]$. This bounds $\mathbb E|W+1-W^s|$ by the right side of (2).
 
-For completeness, let $f(0)=0$ and $f(k)=\int_0^1t^{k-1}e^{-\lambda t}\,dt$ for $k\ge1$. Integration by parts gives $\lambda f(k+1)-kf(k)=\mathbf1_{\{k=0\}}-e^{-\lambda}$. On the positive integers $f$ decreases from $(1-e^{-\lambda})/\lambda$ to zero. Since $W+1,W^s\ge1$, the size-bias identity implies
+For completeness, let $f(0)=0$ and $`f(k)=\int_0^1t^{k-1}e^{-\lambda t}\,dt`$ for $k\ge1$. Integration by parts gives $`\lambda f(k+1)-kf(k)=\mathbf1_{\{k=0\}}-e^{-\lambda}`$. On the positive integers $f$ decreases from $(1-e^{-\lambda})/\lambda$ to zero. Since $W+1,W^s\ge1$, the size-bias identity implies
 
 $$
 \left|\Pr(W=0)-e^{-\lambda}\right|

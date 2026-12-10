@@ -16,16 +16,16 @@ Donglei Du gives this exact coordinated recursion for ordinary four cafés in §
 
 ## The optimal coordinated continuation
 
-Let $G$ be the group of possible relative private labelings. An ordered pair of visits $(x,y)$ tests the set $A_{xy}=\{\pi\in G:\pi(y)=x\}$. After both private visit prefixes are fixed, the failed probes leave the set $S=G\setminus\bigcup A_{xy}$ of surviving labelings. Conditional on those failures the labeling is uniform on $S$. Imagine that a coordinator sees both histories and can prescribe every future pair of visits, with the true labeling still hidden. The coordinator can implement every continuation of the original players after their private random choices are fixed.
+Let $G$ be the group of possible relative private labelings. An ordered pair of visits $(x,y)$ tests the set $`A_{xy}=\{\pi\in G:\pi(y)=x\}`$. After both private visit prefixes are fixed, the failed probes leave the set $S=G\setminus\bigcup A_{xy}$ of surviving labelings. Conditional on those failures the labeling is uniform on $S$. Imagine that a coordinator sees both histories and can prescribe every future pair of visits, with the true labeling still hidden. The coordinator can implement every continuation of the original players after their private random choices are fixed.
 
 Write $F(S)$ for the minimum **sum**, over $\pi\in S$, of the additional visits to a meeting. The conditional mean is $F(S)/|S|$ when $S$ is nonempty. Each probe costs one visit for every surviving labeling. Only failures need another probe, so
 
-$$
+```math
 F(\varnothing)=0,\qquad
 F(S)=|S|+\min_{x,y:\,S\cap A_{xy}\ne\varnothing}F(S\setminus A_{xy}).
-$$
+```
 
-This is the minimum-sum set-cover problem on the surviving labelings. Each survivor's cover time is the position of the first successful probe in the ordered list. Remembering the exact set $S$ permits different failed histories to reuse the same continuation calculation. The earlier lower estimate retained only $k=|S|$ and the largest possible single hit $b=\max|S\cap A_{xy}|$. Its value $L(S)=k+(k-b)_++(k-2b)_++\cdots$ remains a valid lower bound inside the recursion. The checker visits a largest-hit child first and skips alternatives whose lower bound is already at least the attained cost. [Feige, Lovász and Tetali on minimum-sum set cover](https://tetali.math.gatech.edu/PUBLIS/mssc_final.pdf) · [Exact checker](../certificates/verify_cache_probes.py)
+This is the minimum-sum set-cover problem on the surviving labelings. Each survivor's cover time is the position of the first successful probe in the ordered list. Remembering the exact set $S$ permits different failed histories to reuse the same continuation calculation. The earlier lower estimate retained only $k=|S|$ and the largest possible single hit $b=\max|S\cap A_{xy}|$. Its value $`L(S)=k+(k-b)_++(k-2b)_++\cdots`$ remains a valid lower bound inside the recursion. The checker visits a largest-hit child first and skips alternatives whose lower bound is already at least the attained cost. [Feige, Lovász and Tetali on minimum-sum set cover](https://tetali.math.gatech.edu/PUBLIS/mssc_final.pdf) · [Exact checker](../certificates/verify_cache_probes.py)
 
 On five ordinary cafés the prefix pair $(00012,00000)$ and the pair $(00120,00112)$ both leave 48 labelings and have a best single probe hitting 24. The first has optimal summed continuation cost 72. The second has cost 84. Knowing only the old pair of statistics gives 72 for both. The five-visit continuation improves for 1,150 of 2,704 ordered ordinary prefix pairs with five cafés, for 1,770 of 2,704 with six cafés, and for 12,105 of 44,521 with the six-café river partition.
 
@@ -37,7 +37,7 @@ $$
 C/|G|-BB^\mathsf T/10^{10}\ \ge\ \lambda\mathbf1\mathbf1^\mathsf T.
 $$
 
-Its quadratic form gives the claimed lower bound since $\|B^\mathsf Tp\|^2\ge0$ and $\sum_i p_i=1$. The factors were found by semidefinite optimization and rounding. The verifier recomputes every entry using Python integers, taking the minimum residual to recover $\lambda$ exactly. For the ordinary six-site game at five visits, keeping even the *old factor* and changing just the continuation raises the certified endpoint from $132399648011/30000000000$ to $26479930997/6000000000$. Refitting the factor gives the larger gain in the table.
+Its quadratic form gives the claimed lower bound since $`\|B^\mathsf Tp\|^2\ge0`$ and $\sum_i p_i=1$. The factors were found by semidefinite optimization and rounding. The verifier recomputes every entry using Python integers, taking the minimum residual to recover $\lambda$ exactly. For the ordinary six-site game at five visits, keeping even the *old factor* and changing just the continuation raises the certified endpoint from $132399648011/30000000000$ to $26479930997/6000000000$. Refitting the factor gives the larger gain in the table.
 
 Run `python3 -B certificates/verify_cache_probes.py` from the repository root. [Five cafés, five visits](../certificates/probe-five-h5.csv.gz) · [Six cafés, five visits](../certificates/probe-six-h5.csv.gz) · [Two banks of three, five visits](../certificates/probe-river-six-h5.csv.gz) · [Five cafés, six visits](../certificates/probe-five-h6.csv.gz) · [Six cafés, six visits](../certificates/probe-six-h6.csv.gz)
 

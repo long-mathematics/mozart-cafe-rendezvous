@@ -39,10 +39,10 @@ Use 12-day blocks starting on day one. At the start of *every* block a player un
 
 For a short certificate each player chooses uniformly among [80 schedules](../certificates/river-simple.csv). The $8\cdot80^2=51{,}200$ equally likely combinations have total block cost 178,284. Exactly 534 combinations fail. This gives
 
-$$
- M_{2+2}^{\rm river}\le \frac{178284}{51200-534}
- =\frac{89142}{25333}<3.519<3.520<M_4.
-$$
+```math
+M_{2+2}^{\rm river}\le \frac{178284}{51200-534}
+ =\frac{89142}{25333}<3.519<3.520\lt M_4.
+```
 
 The last strict inequality follows from Du's ordinary-game lower certificate. It applies to arbitrary private memory and randomization. This proves the four-café instance of Alpern's comparison. [Alpern, Problem 6](https://diamhomes.ewi.tudelft.nl/~rfokkink/rendezvousproblems.pdf#page=4) · [Du, Theorem 1.2](https://arxiv.org/html/2612.11388v1#S1)
 

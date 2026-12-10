@@ -6,7 +6,7 @@ $$
 c=\lim_{n\to\infty}M_n/n\le0.828454765683553383617358951248 .
 $$
 
-It improves Du's 223-component strategy by at least $0.000005042521684346053371229224$. Du’s two outward-rounded evaluations and the repository’s independent implementation gave the same interval $[0.828454765683553383617358951247,\;0.828454765683553383617358951248]$. These endpoints enclose the cost of this particular law. An earlier repository certificate gave $c<0.828459777823$. The unrestricted lower bound used here is Du's $0.811543515639636275397644040430$. [Du, §§4–5](https://arxiv.org/html/2612.11388v1#S4) · [Existence of the unrestricted limit](asymptotic-limit.md) · [Earlier repository certificate](asymptotic-upper.md)
+It improves Du's 223-component strategy by at least $0.000005042521684346053371229224$. Du’s two outward-rounded evaluations and the repository’s independent implementation gave the same interval $`[0.828454765683553383617358951247,\;0.828454765683553383617358951248]`$. These endpoints enclose the cost of this particular law. An earlier repository certificate gave $c<0.828459777823$. The unrestricted lower bound used here is Du's $0.811543515639636275397644040430$. [Du, §§4–5](https://arxiv.org/html/2612.11388v1#S4) · [Existence of the unrestricted limit](asymptotic-limit.md) · [Earlier repository certificate](asymptotic-upper.md)
 
 ## What to scan first after a failure
 
@@ -18,16 +18,16 @@ To derive the masses, fix touring component $i$. Let $p_j$ be the probability of
 
 For a collection $S$ of nodes sharing one order, form
 
-$$
+```math
 b_i(g)=\sum_{k\in S}\sum_j p_j R_{ijk}U_{ij}(1-u_{ik})u_{jk}
 \frac{\mathbf1\{g\in L_{ij,a_{jk}}\}}{|L_{ij,a_{jk}}|},
-$$
+```
 
 taking a term with an empty candidate set as zero. This sum averages over the other player's hidden component. Conditional on a possible group, the target's position is uniform. For equal-sized groups the order-dependent part of the symmetric cost from these nodes is therefore
 
-$$
-\frac{2}{h}\sum_i p_i\sum_g b_i(g)(\operatorname{rank}_i(g)-1/2).
-$$
+```math
+\frac{2}{h}\sum_i p_i\sum_g b_i(g)(\mathop{\mathrm{rank}}\nolimits_i(g)-1/2).
+```
 
 The factor two counts the two orientations of a mixed tour. For groups $g,h'$ of durations $d_g,d_{h'}$, putting $g$ first instead of $h'$ changes expected cost by $b_i(h')d_g-b_i(g)d_{h'}$. Interchanging adjacent out-of-order groups proves the rule. A tour shared across the whole tree can be implemented by renaming the groups throughout the component's prefix while keeping the canonical tour order.
 
