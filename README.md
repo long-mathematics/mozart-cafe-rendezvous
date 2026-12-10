@@ -2,7 +2,7 @@
 
 Four indistinguishable cafés, two friends and no shared names. Both follow the same strategy with independent private randomness. How soon can they meet on average? **The exact four-café value is open.** Counting the first visit as day one, the best bounds documented here are $3.520020047429838<M_4<3.560950675784$. If the friends can tell which cafés share a riverbank, a strategy on two banks of two beats the ordinary lower bound. [Alpern's original questions 5–6][alpern] · [Du's lower bound][du] · [Four-café certificates](notes/four-cafe.md)
 
-A dilation argument in the [large-catalogue proof](notes/asymptotic-limit.md) settles the existence question for $\lim M_n/n$ raised by Du. [Manuscript: *Beyond the Mozart Café*](papers/beyond-the-mozart-cafe/main.tex)
+**Beyond the Mozart Café: The asymptotic value of symmetric rendezvous on complete graphs** proves that $M_n/n$ converges, answering an open question of Du. The same argument proves that the optimal probability of meeting by day $\lfloor\alpha n\rfloor$ has a limit for each fixed $\alpha\ge0$. Christopher D. Long submitted the manuscript to Hexagon on 9 December 2026. It was under moderation as of that date. [Manuscript source](papers/beyond-the-mozart-cafe/main.tex) · [Proof](notes/asymptotic-limit.md) · [Du’s open question](https://arxiv.org/html/2612.11388v1#S14)
 
 This repository tracks questions about private labels, expected time, deadlines, and information such as riverbanks or marked homes. Our AI-assisted proofs and counterexamples are research drafts awaiting independent mathematical review. Status checked **9 December 2026**. The [source register](PROBLEMS.md) identifies the authors' conjectures and the finite variants formulated here.
 
