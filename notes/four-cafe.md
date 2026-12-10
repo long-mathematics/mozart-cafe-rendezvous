@@ -12,20 +12,24 @@ Let $q$ be the total weight and $g$ the number of equiprobable relative labeling
 
 The first day's cafés are chosen uniformly. If the players miss, their original cafés remain their respective homes. At the start of each 18-visit block each gives the three non-home cafés a fresh private uniform labeling, keeps label 0 at home, and independently samples a new word. For any fixed distinct physical homes, there are 18 equiprobable relative labelings, precisely the permutations with $\pi(0)\ne0$. This conditional distribution is the same after every failed block because new private labels and words are drawn. The expected meeting day is $1+3E/4$. [Du, §§8 and 12](https://arxiv.org/html/2612.11388v1#S12)
 
-The search started with the 1,191 schedules and masses in Du's December 2026 release. Its two published weighted counts were reproduced. We modified visit choices, split schedules to explore alternative continuations, and reoptimized their masses. The resulting [strategy table](../certificates/four-cafe.csv) contains 1,154 distinct schedules of positive weight. The integer counts below verify the candidate independently of the numerical method that found it. [Du's source data, v1.0.0](https://github.com/Duke1968/mozart-cafe-verification/releases/tag/v1.0.0)
+The previous repository law refined the 1,191 schedules in Du's December 2026 release. Starting from that refinement, we canonicalized the non-home labels, evaluated individual visit changes against the current mixture, added promising schedules, and transferred probability mass between them. The final rational law has 1,186 distinct 18-visit words. Its expected meeting day follows by integer enumeration. [Previous repository law](https://github.com/long-mathematics/mozart-cafe-rendezvous/blob/f9d2dee/certificates/four-cafe.csv) · [Du's source data, v1.0.0](https://github.com/Duke1968/mozart-cafe-verification/releases/tag/v1.0.0)
 
-| $q$ | $A$ | $B$ | $N$ |
-| ---: | ---: | ---: | ---: |
-| 10,000,000 | 6,141,260,575,980,885 | 2,268,039,250,481 | 1,800,000,000,000,000 |
+| Certificate | $q$ | $A$ | $B$ | $N$ |
+| --- | ---: | ---: | ---: | ---: |
+| [18 visits, 1,186 words](../certificates/four-cafe.csv) | 10,000,000 | 6,138,781,806,402,613 | 2,196,395,917,005 | 1,800,000,000,000,000 |
+| [15 visits, 224 words](../certificates/four-cafe-256.csv) | 256 | 4,013,450 | 4,707 | 1,179,648 |
 
-It follows that
+The first row and Du's unrestricted lower bound give
 
 $$
 \frac{16896096227663227}{4800000000000000}
-\ \le\ M_4\ \le\ \frac{25614709570940731}{7190927842998076}.
+\ \le\ M_4\ \le\ \frac{8535853278513273}{2397071472110660}
+\ <\ 3.560950675784.
 $$
 
-The lower bound is Du's Theorem 1.2. The upper endpoint is the exact cost of our exhibited strategy. It improves Du's upper endpoint by about 0.000040774 days. The gap between the two bounds is about 0.042066811 days. The exact optimum is open. [Published interval](https://arxiv.org/html/2612.11388v1#S1) · [Exact checker](../certificates/verify.py)
+The new law saves 0.001176956775 days against Du's upper endpoint and 0.001136182852 against the previous repository law. The certified gap is about 0.040930628353 days. [Published interval](https://arxiv.org/html/2612.11388v1#S1) · [Integer verifier](../certificates/verify.py)
+
+The second row provides a smaller strategy. Eight independent fair bits per player suffice to select a word at the beginning of each block, in addition to the private random labeling. Partition the 256 possible outcomes into intervals of the listed integer weights. Its exact expected meeting day is $2790019/783294<3.561906$, which also improves the previous repository endpoint. We obtained it by shortening the horizon, rounding to 256 slots, and exchanging individual slots between words.
 
 ## Two cafés on each bank
 
@@ -44,4 +48,4 @@ The last strict inequality follows from Du's ordinary-game lower certificate. It
 
 A separate [weighted strategy on 150 schedules](../certificates/four-cafe-river.csv) has $q=9{,}999{,}936$, $A=2{,}784{,}012{,}502{,}862{,}205$, $B=7{,}662{,}297{,}070{,}910$ and $N=799{,}989{,}760{,}032{,}768$. Its mean is $2784012502862205/792327462961858<3.513715$. This certifies a saving of more than 0.006305 days relative to the **best possible** ordinary strategy. The exact river value is open.
 
-The river search began with randomly generated schedules. It varied the visits and their integer sampling weights to reduce the renewal cost. The uniform certificate uses a subset chosen for its performance under equal weights. Both conclusions follow by exact enumeration of the deposited schedules. The project's checker recomputes the three upper certificates. The unrestricted ordinary lower bound is taken from Du's preprint.
+The river search began with randomly generated schedules. It varied the visits and their integer sampling weights to reduce the renewal cost. The uniform certificate uses a subset chosen for its performance under equal weights. Both conclusions follow by exact enumeration of the deposited schedules. The project's checker recomputes all four finite upper certificates. The unrestricted ordinary lower bound is taken from Du's preprint.

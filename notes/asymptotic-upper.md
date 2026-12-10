@@ -4,7 +4,7 @@ The largest explicit strategy in Donglei Du's preprint uses 223 components and h
 $$
 \limsup_{n\to\infty} M_n/n < 0.828459777823.
 $$
-The gain is about $3.04\times10^{-8}$ in the coefficient. The lower bound on the liminf, 0.811543515639636, is Du's. The existence of a common limit and its numerical value remain open. [Du, Theorems 1.1 and 4.2](https://arxiv.org/html/2612.11388v1#S4) · [Original data release](https://github.com/Duke1968/mozart-cafe-verification/releases/tag/v1.0.0) · [Continuity across sizes](size-continuity.md)
+The gain is about $3.04\times10^{-8}$ in the coefficient. The dilation theorem establishes a common limit. Du's lower bound of 0.811543515639636 applies to it, and a further 220-component strategy gives an upper bound of 0.828454765683554. The exact value remains open. [Du, Theorems 1.1 and 4.2](https://arxiv.org/html/2612.11388v1#S4) · [Original data release](https://github.com/Duke1968/mozart-cafe-verification/releases/tag/v1.0.0) · [Continuity across sizes](size-continuity.md) · [Dilation proof](asymptotic-limit.md) · [220-component strategy](asymptotic-strategy.md)
 
 ## The strategy and its verification
 

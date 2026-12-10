@@ -12,10 +12,8 @@ from math import factorial, prod
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-UNIT = 10**30
 COIN = 10**15
 ZERO = (0, 0)
-ONE = (UNIT, UNIT)
 
 
 def ceildiv(a, b):
@@ -55,7 +53,15 @@ def powers():
     return result
 
 
-EXP = powers()
+def set_precision(digits):
+    """Initialize the integer scale and its outward-rounded exponential table."""
+    global UNIT, ONE, EXP
+    UNIT = 10**digits
+    ONE = (UNIT, UNIT)
+    EXP = powers()
+
+
+set_precision(30)
 
 
 def pair(left, right):
@@ -110,26 +116,41 @@ def pair(left, right):
     return plus(prefix, tree[0])
 
 
-def read_laws():
+def published_law():
     raw = gzip.decompress((ROOT / 'du-asymptotic-law.json.gz').read_bytes())
     if sha256(raw).hexdigest() != 'ea75b1da400c412010a7fc9ab7f91229a551a42584319e496a3323d0b20b1bba':
         raise ValueError("Published schedule data do not match the source")
-    law = json.loads(raw)
-    patch = json.loads((ROOT / 'asymptotic-component.json').read_text())
-    def component(word, coins, sites, denominator):
-        mapping = {c: i for i, c in enumerate(law['alphabet'])}
-        mapping.update({'H': -1, '@': -2})
-        assert len(word) == 192 and len(coins) == len(sites) == 63
-        assert COIN % denominator == 0 and all(0 <= x <= denominator for x in coins)
-        assert all(x in (0, 1, 2) for x in sites)
-        visits = tuple(mapping[c] for c in word)
-        assert all(-2 <= x <= 32 for x in visits)
-        return visits, [x * (COIN // denominator) for x in coins], sites
+    return json.loads(raw)
+
+
+def component(alphabet, word, coins, sites, denominator):
+    mapping = {c: i for i, c in enumerate(alphabet)}
+    mapping.update({'H': -1, '@': -2})
+    assert len(word) == 192 and len(coins) == len(sites) == 63
+    assert denominator > 0 and COIN % denominator == 0
+    assert all(type(x) is int and 0 <= x <= denominator for x in coins)
+    assert all(type(x) is int and x in (0, 1, 2) for x in sites)
+    visits = tuple(mapping[c] for c in word)
+    assert all(-2 <= x <= 32 for x in visits)
+    return visits, [x * (COIN // denominator) for x in coins], sites
+
+
+def decode_law(law):
     words = list(law['word_masses'])
-    base = [component(w, law['tail_history'][w], law['tail_waiting_history'][w],
-                      law['coin_denominator']) for w in words]
     masses = [law['word_masses'][w] for w in words]
-    changed = component(patch['new_word'], patch['wait_coins'],
+    assert masses and all(type(m) is int and m > 0 for m in masses)
+    schedules = [component(law['alphabet'], w, law['tail_history'][w],
+                           law['tail_waiting_history'][w], law['coin_denominator'])
+                 for w in words]
+    return schedules, masses
+
+
+def read_laws():
+    law = published_law()
+    patch = json.loads((ROOT / 'asymptotic-component.json').read_text())
+    base, masses = decode_law(law)
+    words = list(law['word_masses'])
+    changed = component(law['alphabet'], patch['new_word'], patch['wait_coins'],
                         patch['waiting_sites'], patch['coin_denominator'])
     h = Fraction(*patch['mass_transferred'])
     index = words.index(patch['source_word'])
@@ -140,6 +161,18 @@ def read_laws():
 def mean(values, masses):
     return ratio(plus(*(ratio(v, w, 1) for v, w in zip(values, masses))),
                  1, sum(masses))
+
+
+def law_cost(base, masses):
+    rows = [ZERO for _ in base]
+    total = sum(masses)
+    for i, b in enumerate(base):
+        for j in range(i+1):
+            cost = pair(b, base[j])
+            rows[i] = plus(rows[i], ratio(cost, masses[j], 1))
+            if i != j:
+                rows[j] = plus(rows[j], ratio(cost, masses[i], 1))
+    return ratio(mean(rows, masses), 1, total)
 
 
 def main():
@@ -153,15 +186,7 @@ def main():
     bend = minus(plus(pair(new, new), pair(old, old)), ratio(pair(new, old), 2, 1))
     du = (828459808205237729670730180472, 828459808205237729670730180473)
     if args.full:
-        rows = [ZERO for _ in base]
-        total = sum(masses)
-        for i, b in enumerate(base):
-            for j in range(i+1):
-                cost = pair(b, base[j])
-                rows[i] = plus(rows[i], ratio(cost, masses[j], 1))
-                if i != j:
-                    rows[j] = plus(rows[j], ratio(cost, masses[i], 1))
-        check = ratio(mean(rows, masses), 1, total)
+        check = law_cost(base, masses)
         assert max(check[0], du[0]) <= min(check[1], du[1])
         du = check
     val = plus(du, ratio(change, 2*h.numerator, h.denominator),

@@ -66,6 +66,8 @@ With $q$ independently chosen code blocks, failure requires equal schedule choic
 
 ## D1. Bounds from below and above the failure curve
 
+For every fixed $\alpha\ge0$, $F(\alpha)=\lim_{n\to\infty} F_n(\lfloor\alpha n\rfloor)$ exists. This follows by transferring finite private words across catalogue sizes. The upper and lower estimates below therefore bound a single limiting curve. [Dilation proof for deadline objectives](asymptotic-limit.md#deadline-and-truncated-time-objectives)
+
 **Near four from below.** For $0<\delta\le1$, $\alpha=4-\delta$, and an absolute constant $C=128+4\pi\,8^{3/2}$,
 $$
 \liminf_{n\to\infty} F_n(\lfloor\alpha n\rfloor)

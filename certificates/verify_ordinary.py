@@ -101,7 +101,7 @@ if __name__ == '__main__':
     print('Five cafés, lower:', five)
     print('Five cafés, upper:', upper_five)
     print('Six cafés, lower:', six)
-    assert Fraction(25614709570940731, 7190927842998076) < five
+    assert Fraction(8535853278513273, 2397071472110660) < five
     assert ordinary == Fraction(7204, 1645)
     assert calendar == Fraction(146605046179, 33499078060)
     assert upper_five == Fraction(2291949091, 523815040) < calendar < ordinary < six

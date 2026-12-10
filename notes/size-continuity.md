@@ -1,6 +1,6 @@
 # How the mean changes with the number of cafés
 
-Du asks whether the normalized optimal meeting day $a_n=M_n/n$ converges. In this draft we show that its subsequential limits form a closed interval, and that it suffices to prove convergence along any sequence of sizes whose successive ratios tend to one. The endpoints of the interval could still differ. [Du, §§7, 14](https://arxiv.org/html/2612.11388v1#S7)
+Du asks whether the normalized optimal meeting day $a_n=M_n/n$ converges. The finite-size comparison below gives a modulus of continuity across nearby sizes. It implies that subsequential limits form a closed interval and reduces convergence to any sequence of sizes whose successive ratios tend to one. A dilation argument proves convergence for the unrestricted game. There is also a one-sided rate for approach to the limit from below. [Du, §§7, 14](https://arxiv.org/html/2612.11388v1#S7) · [Dilation proof](asymptotic-limit.md) · [Finite-size rate](finite-size-rate.md)
 
 ## A comparison in both directions
 
@@ -31,4 +31,4 @@ $$
 |a_N-a_n|\le d\bigl(2+2\log(1/d)+4/N\bigr).
 $$
 
-In particular adjacent normalized values differ by $O(\log n/n)$. The bounded sequence has a liminf and a limsup. If they differ, every intermediate level is crossed arbitrarily late with a step tending to zero, giving a subsequence tending to that level. This proves the interval assertion. If $n_{j+1}/n_j\to1$, every integer in $[n_j,n_{j+1}]$ has normalized value within $o(1)$ of $a_{n_j}$ uniformly. A limit along such a subsequence would therefore settle existence for all $n$.
+In particular adjacent normalized values differ by $O(\log n/n)$. The bounded sequence has a liminf and a limsup. If they differ, every intermediate level is crossed arbitrarily late with a step tending to zero, giving a subsequence tending to that level. This proves the interval assertion. If $n_{j+1}/n_j\to1$, every integer in $[n_j,n_{j+1}]$ has normalized value within $o(1)$ of $a_{n_j}$ uniformly. Consequently convergence along such a subsequence implies convergence of the entire sequence.

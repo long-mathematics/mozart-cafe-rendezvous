@@ -63,7 +63,8 @@ def evaluate(filename, river):
 
 def main():
     cases = [
-        ("four-cafe.csv", False, Fraction(25614709570940731, 7190927842998076)),
+        ("four-cafe.csv", False, Fraction(8535853278513273, 2397071472110660)),
+        ("four-cafe-256.csv", False, Fraction(2790019, 783294)),
         ("four-cafe-river.csv", True, Fraction(2784012502862205, 792327462961858)),
         ("river-simple.csv", True, Fraction(89142, 25333)),
     ]

@@ -1,8 +1,8 @@
-"""Exact small examples for notes/caching.md, using only the standard library."""
+"""Exact examples for private popularity, CLIMB and reversible cache overlap."""
 
 from collections import Counter
 from fractions import Fraction as F
-from itertools import permutations, product
+from itertools import combinations, permutations, product
 
 
 def independent_popularity():
@@ -53,6 +53,21 @@ def uniform_climb():
         denominator *= n**2
 
 
+def reversible_cache_overlap():
+    caches = [frozenset(items) for items in combinations(range(4), 2)]
+    reachable = {a: [b for b in caches if len(a - b) <= 1] for a in caches}
+    disjoint = [(a, b) for a, b in product(caches, repeat=2) if a.isdisjoint(b)]
+    initial_failure = F(len(disjoint), len(caches)**2)
+    for a, b in disjoint:
+        following = list(product(reachable[a], reachable[b]))
+        failure = F(sum(c.isdisjoint(d) for c, d in following), len(following))
+        assert failure == F(1, 5)
+    mean = 1 + initial_failure / (1 - F(1, 5))
+    assert mean == F(29, 24)
+    print("Four cafés, capacity two, one replacement, reversible optimum:", mean)
+
+
 if __name__ == "__main__":
     independent_popularity()
     uniform_climb()
+    reversible_cache_overlap()
