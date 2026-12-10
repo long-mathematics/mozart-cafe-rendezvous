@@ -2,7 +2,7 @@
 
 Four indistinguishable cafés, two friends and no shared names. Both follow the same strategy with independent private randomness. How soon can they meet on average? **The exact four-café value is open.** Counting the first visit as day one, the best bounds documented here are $3.520020047429838<M_4<3.560950675784$. If the friends can tell which cafés share a riverbank, a strategy on two banks of two beats the ordinary lower bound. [Alpern's original questions 5–6][alpern] · [Du's lower bound][du] · [Four-café certificates](notes/four-cafe.md)
 
-A dilation argument in the [large-catalogue proof](notes/asymptotic-limit.md) settles the existence question for $\lim M_n/n$ raised by Du.
+A dilation argument in the [large-catalogue proof](notes/asymptotic-limit.md) settles the existence question for $\lim M_n/n$ raised by Du. [Manuscript: *Beyond the Mozart Café*](papers/beyond-the-mozart-cafe/main.tex)
 
 This repository tracks questions about private labels, expected time, deadlines, and information such as riverbanks or marked homes. Our AI-assisted proofs and counterexamples are research drafts awaiting independent mathematical review. Status checked **9 December 2026**. The [source register](PROBLEMS.md) identifies the authors' conjectures and the finite variants formulated here.
 

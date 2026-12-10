@@ -1,0 +1,132 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,margin=1.08in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[hidelinks,pdfencoding=auto]{hyperref}
+\hypersetup{pdftitle={Beyond the Mozart Caf\'e: The asymptotic value of symmetric rendezvous on complete graphs},pdfauthor={Christopher D. Long}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\setn}[1]{[#1]}
+\title{\textbf{Beyond the Mozart Caf\'e}\\[.3ex]
+\large The asymptotic value of symmetric rendezvous on complete graphs}
+\author{Christopher D. Long}
+\date{December 9, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Two players visit one of $n$ locations each day, using independent copies of the same strategy and private names for the locations. Let $M_n$ be the infimum of their expected first meeting day. We prove that $M_n/n$ converges, answering a question of Du. The proof transfers any finite visit schedule to a larger set of locations. A frequently visited location becomes a fixed waiting site, and each visit to a rare location becomes an ordered scan of a private group. This preserves, after rescaling, the distinct label pairs that enter Du's uniform survival estimate. The same transfer proves convergence of the optimal meeting probability by day $\lfloor\alpha n\rfloor$ for every fixed $\alpha\ge0$.
+\end{abstract}
+
+\section{The unrestricted value}
+
+Two friends agree to meet at the Mozart Caf\'e in Vienna and discover that four caf\'es share the name \cite[Problem~5]{Alpern}. In the $n$-location model, each player has a private labeling of the caf\'es by $\setn n=\{1,\ldots,n\}$. The players share a clock. Each day each player can visit any location. They meet when they visit the same physical location on the same day.
+
+Write $\pi$ for the uniform permutation that identifies the second player's labels with the first player's labels. A symmetric strategy is a common law on infinite visit words. The two players sample words $X,Y$ independently from this law, independently of $\pi$. This description allows arbitrary private memory: sample all private choices along the history in which each visit fails. The resulting word determines the player's actions until the first meeting. Put
+\[
+  \tau_n=\inf\{t\ge1:X_t=\pi(Y_t)\},\qquad M_n=\inf\E\tau_n ,
+\]
+where the second infimum ranges over all symmetric strategies. Independent uniform visits on every day give $M_n\le n$.
+
+Anderson and Weber proposed a strategy in which each player chooses independently between waiting and touring in each block. They conjectured that the optimal normalized mean converges to their strategy's coefficient, approximately $0.8289$ \cite[\S5, conjecture~(4)]{AW}. Weber exhibited an improvement on four locations \cite{Weber}. Cembrano, Fischer and Klimm gave a strict improvement for every finite $n\ge4$ \cite{CFK}. Bonamy, Pilipczuk, Sereni and Weber proved a linear lower bound on the cost of symmetry \cite{BPSW}. Du subsequently obtained an asymptotic upper bound below the Anderson--Weber coefficient and a lower bound for the unrestricted optimum \cite[Theorem~1.1]{Du}. His bounds apply separately to the liminf and limsup. He asked whether the two coincide \cite[\S14]{Du}.
+
+\begin{theorem}\label{thm:mean}
+There is a constant $c$ such that $M_n=cn+o(n)$. In particular, Du's published bounds imply
+\[
+  0.811543515639636\ \le c\le\ 0.828459808205238 .
+\]
+\end{theorem}
+
+The numerical bounds in the theorem are quoted from \cite{Du}. We prove existence by transferring finite histories between different sizes. The transfer also applies to the fixed-deadline objective studied by Dani, Hayes, Moore and Russell \cite{DHMR}.
+
+\section{Transferring survival probabilities}
+
+Fix a positive integer $K$. For deterministic private words $x,y$ of length $Kn$ write
+\[
+  S_n(x,y;j)=\Prob\{x_t\ne\pi(y_t)\ \text{for }1\le t\le j\},
+  \qquad 0\le j\le Kn .
+\]
+In each word call a label \emph{frequent} if it occurs more than $n^{2/3}$ times in the full word, and \emph{rare} otherwise. Keep these classifications at every prefix. The first $j$ days test the ordered pairs $(x_t,y_t)$, $1\le t\le j$. For each frequent first-player label $i$, let $b_i(j)$ count the distinct rare second-player labels paired with $i$. For each frequent second-player label $h$, let $c_h(j)$ count the distinct rare first-player labels paired with $h$. Let $z(j)$ count the distinct ordered pairs in which both labels are rare. Du's distinct-test formula \cite[Lemma~2.2]{Du} states that
+\begin{align}
+ D_n(x,y;j)&=\prod_i(1-b_i(j)/n)\prod_h(1-c_h(j)/n)\exp(-z(j)/n),
+ \label{eq:distinct}\\
+ \eta_n(K)&:=\sup_{x,y}\max_{0\le j\le Kn}|S_n(x,y;j)-D_n(x,y;j)|
+   \longrightarrow 0\qquad(n\to\infty).\label{eq:du}
+\end{align}
+Products here run over the respective frequent labels. Uniformity in the word pair and its prefix is the part of the estimate needed below.
+
+\begin{proposition}\label{prop:transfer}
+Fix integers $m\ge2$, $K\ge1$ and put $H=Km$. For every $N\ge m$ there is a deterministic map $T$ from $H$-day words at size $m$ to $KN$-day words at size $N$. With $q=\lfloor N/m\rfloor$, it satisfies
+\begin{equation}
+ \limsup_{N\to\infty}\ \max_{x,y}\max_{0\le j\le H}
+ \big| S_N(Tx,Ty;jq)-S_m(x,y;j)\big|\le\eta_m(K).
+ \label{eq:transfer}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+In each private labeling, identify the first $mq$ labels with $m$ disjoint groups $\{(i,s):1\le s\le q\}$, one per base label $i$. Expand each day of a base word into a block of $q$ visits. At a frequent label $i$, wait throughout the block at $(i,1)$. At a rare label $i$, visit $(i,1),\ldots,(i,q)$ in this order. Use the same order on every return to $i$. Pad the expanded word at its end with $KN-Hq=K(N-mq)<Km$ visits to its first label. The relative labeling on the larger game is still a uniform permutation of all $N$ locations. Applying $T$ separately to two independent words preserves the common-law and independence requirements.
+
+Keep $m,K$ fixed and let $N\to\infty$. Each anchor of a frequent base label appears at least $q>N^{2/3}$ times for all sufficiently large $N$. Each copy of a rare base label appears at most $H$ times before padding and fewer than $2H$ times in total, so it is rare at size $N$. At day $jq$ the three kinds of counts in \eqref{eq:distinct} are exactly
+\[
+          q b_i(j),\qquad q c_h(j),\qquad q z(j).
+\]
+For a frequent--rare test, the scan exposes all $q$ copies to the same anchor. For a rare--rare test $(i,h)$ it exposes precisely $((i,s),(h,s))$ for $1\le s\le q$. A repetition of $(i,h)$ tests the same $q$ pairs. Different base pairs give disjoint sets of expanded pairs.
+
+Since $q/N\to1/m$, the expression $D_N(Tx,Ty;jq)$ converges to $D_m(x,y;j)$. There are finitely many $x,y,j$ at fixed $m,K$, so the convergence is uniform over them. Apply \eqref{eq:du} first at size $N$ and then bound $|D_m-S_m|$ by $\eta_m(K)$. This proves \eqref{eq:transfer}.
+\end{proof}
+
+\section{The mean and linear deadlines}
+
+\begin{proof}[Proof of Theorem~\ref{thm:mean}]
+Fix $K$ and choose at size $m$ a strategy with $\E\tau_m\le M_m+1$. Write $S_m(j)=\Prob(\tau_m>j)$. At size $N$ each player independently samples the base prefix of length $H=Km$ and uses its expansion for $Hq$ days. After those days each player chooses independent uniform visits forever. The padding in Proposition~\ref{prop:transfer} defined the classifications used in \eqref{eq:du}. Changing the continuation after $Hq$ leaves every survival probability through that day unchanged. Denote these probabilities by $S_N(t)$.
+
+The mean additional time after the switch is $N$, conditional even on the relative permutation and both past histories on the event of survival. Since survival is nonincreasing within each block, the tail-sum identity gives
+\[
+  \frac{M_N}{N}
+  \le \frac{1}{N}\sum_{t=0}^{Hq-1}S_N(t)+S_N(Hq)
+  \le \frac qN\sum_{j=0}^{H-1}S_N(jq)+S_N(Hq).
+\]
+Average \eqref{eq:transfer} over the independent base words and let $N\to\infty$ at fixed $K,m$. The preceding estimate becomes
+\begin{align*}
+ \limsup_{N\to\infty}\frac{M_N}{N}
+ &\le \frac1m\sum_{j=0}^{H-1}S_m(j)+S_m(H)+(K+1)\eta_m(K)\\
+ &\le \frac{M_m+1}{m}+\frac{M_m+1}{H+1}+(K+1)\eta_m(K).
+\end{align*}
+The sum is bounded by $\E\tau_m$, and survival through $H$ implies $\tau_m\ge H+1$. Let $m$ tend to infinity along a subsequence realizing $\liminf_m M_m/m$. Since $M_m\le m$ and $K$ is fixed, \eqref{eq:du} gives
+\[
+ \limsup_{N\to\infty} M_N/N\ \le\ \liminf_{m\to\infty}M_m/m + 1/K .
+\]
+Sending $K$ to infinity proves convergence. The numerical interval follows from Du's Theorem~1.1.
+\end{proof}
+
+\begin{corollary}\label{cor:deadline}
+For each $\alpha\ge0$, the optimal probability of meeting by day $\lfloor\alpha n\rfloor$ has a limit as $n\to\infty$.
+\end{corollary}
+
+\begin{proof}
+Let $F_n(\alpha)=\inf\Prob(\tau_n>\lfloor\alpha n\rfloor)$. Fix an integer $K>\alpha$ and put $j=\lfloor\alpha m\rfloor$. Start with any strategy at size $m$ and dilate its prefix of length $Km$. Because $jq\le\lfloor\alpha N\rfloor$, survival through the target deadline is at most survival through $jq$. Averaging \eqref{eq:transfer} and taking the infimum over base strategies yields
+\[
+ \limsup_{N\to\infty}F_N(\alpha)\le F_m(\alpha)+\eta_m(K).
+\]
+Now let $m$ tend to infinity along a subsequence realizing the lower limit of $F_m(\alpha)$. Equation~\eqref{eq:du} proves convergence, and the optimal meeting probability is $1-F_n(\alpha)$.
+\end{proof}
+
+The limiting failure probability is nonincreasing and $1$-Lipschitz in $\alpha$. Indeed, on any prescribed day the unconditional probability that the two visits coincide is $1/n$, even for fixed private words. A union bound over the days between two deadlines therefore gives $|F_n(\alpha)-F_n(\beta)|\le |\alpha-\beta|+1/n$. Determining the exact mean coefficient $c$ and the deadline curve between $\alpha=1$ and $\alpha=4$ remains open (see \cite[\S5]{DHMR} and \cite[\S14]{Du}).
+
+\paragraph{AI assistance.} OpenAI Codex was used to develop the dilation argument, audit the proof and draft the manuscript.
+
+\begin{thebibliography}{9}\small
+\bibitem{Alpern} S.~Alpern. Ten open problems in rendezvous search. In \emph{Search Theory: A Game Theoretic Perspective}, chapter~14, pp.~223--230. Springer, 2013. \href{https://doi.org/10.1007/978-1-4614-6825-7_14}{doi:10.1007/978-1-4614-6825-7\_14}.
+\bibitem{AW} E.~J. Anderson and R.~R. Weber. The rendezvous problem on discrete locations. \emph{Journal of Applied Probability} \textbf{27} (1990), 839--851. \href{https://doi.org/10.2307/3214827}{doi:10.2307/3214827}.
+\bibitem{BPSW} M.~Bonamy, M.~Pilipczuk, J.-S.~Sereni and R.~Weber. On the effect of symmetry requirement for rendezvous on the complete graph. \emph{Mathematics of Operations Research} \textbf{48} (2023), 942--953. \href{https://doi.org/10.1287/moor.2022.1288}{doi:10.1287/moor.2022.1288}.
+\bibitem{CFK} J.~Cembrano, F.~Fischer and M.~Klimm. Faster symmetric rendezvous on four or more locations. \href{https://arxiv.org/abs/2604.02058v3}{arXiv:2604.02058v3}, 2026.
+\bibitem{DHMR} V.~Dani, T.~P. Hayes, C.~Moore and A.~Russell. Codes, lower bounds, and phase transitions in the symmetric rendezvous problem. \emph{Random Structures \& Algorithms} \textbf{49} (2016), 742--765. \href{https://doi.org/10.1002/rsa.20691}{doi:10.1002/rsa.20691}. \href{https://arxiv.org/abs/1609.01582}{arXiv:1609.01582}.
+\bibitem{Du} D.~Du. Anderson--Weber is not asymptotically optimal for symmetric rendezvous on complete graphs. \href{https://arxiv.org/abs/2612.11388v1}{arXiv:2612.11388v1}, 2026.
+\bibitem{Weber} R.~Weber. The Anderson--Weber strategy is not optimal for symmetric rendezvous search on $K_4$. \href{https://arxiv.org/abs/0912.0670}{arXiv:0912.0670}, 2009.
+\end{thebibliography}
+\end{document}
